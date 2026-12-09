@@ -22,3 +22,7 @@
 
 S.D.G.: Helps Pebble wearers recall routine tasks from the watch.
 Feynman gap: The app received a simulated phone settings message. The actual phone settings page awaits verification. Physical-watch behavior remains unverified.
+
+## Checkpoint Log
+
+- 2026-12-09 06:55 — commit: feat: Last Done source, store media and release records | .gitignore,README.md,knowledge/INDEX.md,knowledge/SESSION.md,media/store/0.1.0/aplite_00_preview.gif
