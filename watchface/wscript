@@ -1,0 +1,20 @@
+import os
+
+top='.'
+out='build'
+def options(ctx): ctx.load('pebble_sdk')
+def configure(ctx): ctx.load('pebble_sdk')
+def build(ctx):
+ ctx.load('pebble_sdk')
+ binaries=[]
+ cached=ctx.env
+ flags=['FIXTURE='+str(int(os.environ.get('PREVIEW_FIXTURE','0')))]
+ for platform in ctx.env.TARGET_PLATFORMS:
+  ctx.env=ctx.all_envs[platform]
+  ctx.set_group(ctx.env.PLATFORM_NAME)
+  elf=platform+'/pebble-app.elf'
+  ctx.pbl_build(source=ctx.path.ant_glob('src/c/**/*.c'),target=elf,bin_type='app',defines=flags)
+  binaries.append({'platform':platform,'app_elf':elf})
+ ctx.env=cached
+ ctx.set_group('bundle')
+ ctx.pbl_bundle(binaries=binaries,js=ctx.path.ant_glob('src/pkjs/**/*.js'),js_entry_file='src/pkjs/index.js')
